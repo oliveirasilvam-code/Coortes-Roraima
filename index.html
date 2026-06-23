@@ -1,87 +1,56 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ABRACAMAL · Coorte RR · 2023–2024</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
-:root{--bg:#0d0f1a;--card:#151929;--c2:#1e2240;--acc:#7c6aff;--teal:#00c9a7;
-      --ora:#ff6b35;--pnk:#ff4d8d;--tx:#e8eaf6;--mu:#7b8bb2;--bd:#252a4a;}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{--bg:#f0f0f0;--card:#ffffff;--c2:#e8e8e8;--acc:#e8215a;--acc2:#ff6fa0;
+      --ora:#f97316;--tx:#1a1a1a;--mu:#666666;--bd:#d8d8d8;--grid:#ececec;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;padding:28px;}
-
-/* Header */
 .header{display:flex;align-items:center;gap:14px;margin-bottom:4px;}
-h1{font-size:2rem;font-weight:800;color:#e8215a;}
-.sub{color:var(--mu);font-size:.82rem;margin-bottom:6px;}
-.period-badge{display:inline-block;background:#1a2240;color:#7c6aff;font-size:.72rem;
-  font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:20px;}
-
-/* Filter bar */
-.filter-bar{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
-.fb{padding:8px 20px;border-radius:50px;border:2px solid var(--bd);background:var(--card);
-    color:var(--mu);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;
-    cursor:pointer;transition:all .2s;}
-.fb:hover{border-color:var(--acc);color:var(--tx);}
-.fb.active{background:var(--acc);border-color:var(--acc);color:#fff;}
-.fb.pf.active{background:#ff4d8d;border-color:#ff4d8d;}
-.fb.bv.active{background:#00c9a7;border-color:#00c9a7;color:#111;}
-
-/* KPIs */
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px;}
-.kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:15px 12px;text-align:center;}
+h1{font-size:2rem;font-weight:800;color:var(--acc);}
+.sub{color:var(--mu);font-size:.82rem;margin-bottom:8px;}
+.badge{display:inline-block;background:var(--c2);color:var(--acc);font-size:.72rem;
+       font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:20px;border:1px solid var(--bd);}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px;}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 12px;
+     text-align:center;box-shadow:0 1px 4px #e8215a11;}
 .kpi .v{font-size:1.75rem;font-weight:800;color:var(--acc);}
 .kpi .vp{font-size:.78rem;color:var(--mu);font-weight:600;}
 .kpi .l{font-size:.68rem;color:var(--mu);margin-top:4px;line-height:1.3;}
-
-/* Grid */
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin-bottom:16px;}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;
+      box-shadow:0 1px 4px #e8215a0d;}
 .card.wide{grid-column:1/-1;}
-.card h3{font-size:.84rem;font-weight:600;color:var(--tx);margin-bottom:14px;
+.card h3{font-size:.84rem;font-weight:700;color:var(--tx);margin-bottom:14px;
          border-left:3px solid var(--acc);padding-left:10px;}
 .note{font-size:.7rem;color:var(--mu);margin-top:10px;line-height:1.5;}
-canvas{max-height:260px;}
-
-/* Section titles */
 .section-title{font-size:1rem;font-weight:700;color:var(--acc);margin:28px 0 12px;
-               border-bottom:1px solid var(--bd);padding-bottom:8px;}
-
-/* Tables */
+               border-bottom:2px solid var(--bd);padding-bottom:8px;}
 table{width:100%;border-collapse:collapse;font-size:.81rem;}
-th{background:var(--c2);color:var(--mu);font-weight:600;padding:9px 13px;
+th{background:var(--c2);color:var(--mu);font-weight:700;padding:9px 13px;
    text-align:left;border-bottom:1px solid var(--bd);}
-td{padding:9px 13px;border-bottom:1px solid var(--bd);}
+td{padding:9px 13px;border-bottom:1px solid var(--bd);color:var(--tx);}
 tr:last-child td{border-bottom:none;}
 .num{text-align:right;}
-
-/* Badges */
-.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.7rem;font-weight:600;}
-.b-pf{background:#3a1a1a;color:#ff8080;}
-.b-pv{background:#1a2a3a;color:#80c4ff;}
-.b-mix{background:#2a1a3a;color:#c580ff;}
-
-/* Alert */
-.alert-box{background:#1e2240;border-left:3px solid var(--ora);border-radius:10px;
-           padding:12px 16px;font-size:.78rem;color:var(--mu);margin-top:12px;line-height:1.6;}
-.alert-box b{color:var(--ora);}
-
-/* Hem table highlights */
-.hi{color:#00c9a7;font-weight:700;}
-.lo{color:#ff4d8d;font-weight:700;}
+.hi{color:#16a34a;font-weight:700;}
+.lo{color:var(--acc);font-weight:700;}
+canvas{display:block;width:100%;}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <svg width="48" height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="ball" cx="38%" cy="32%" r="65%">
         <stop offset="0%" stop-color="#ff6fa0"/><stop offset="55%" stop-color="#e8215a"/><stop offset="100%" stop-color="#9e0a34"/>
       </radialGradient>
       <radialGradient id="shine" cx="35%" cy="28%" r="50%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
       </radialGradient>
     </defs>
     <circle cx="50" cy="50" r="47" fill="url(#ball)"/>
@@ -92,366 +61,483 @@ tr:last-child td{border-bottom:none;}
   </svg>
   <h1>ABRACAMAL · Coorte Roraima</h1>
 </div>
-<p class="sub">Análise combinada — Estudo Pf + Estudo PfPv (Boa Vista-RR) · Período de recrutamento simultâneo</p>
-<span class="period-badge">📅 16 jan 2023 – 19 dez 2024 · Boa Vista, Roraima</span>
+<p class="sub">Análise combinada — Estudo Pf + Estudo PfPv (Boa Vista-RR)</p>
+<span class="badge">📅 16 jan 2023 – 19 dez 2024 · N=1.399 participantes</span>
 
-<!-- FILTRO -->
-<div class="filter-bar">
-  <button class="fb active" onclick="setF('tot',this)">🌐 Total (Pf+PfPv)</button>
-  <button class="fb pf"     onclick="setF('pf',this)">🔬 Somente Pf (n=248)</button>
-  <button class="fb bv"     onclick="setF('bv',this)">🧬 Somente PfPv-BV (n=1.151)</button>
-</div>
-
-<!-- KPIs -->
 <div class="kpi-row">
-  <div class="kpi"><div class="v" id="kN">1.399</div><div class="l">Participantes · RR · 2023–2024</div></div>
-  <div class="kpi"><div class="v" id="kM">72,0%</div><div class="vp" id="kMn">1.007 M</div><div class="l">Sexo masculino</div></div>
-  <div class="kpi"><div class="v" id="kAge">34</div><div class="l">Mediana de idade (anos)</div></div>
-  <div class="kpi"><div class="v" id="kGar">70,2%</div><div class="vp" id="kGarn">982</div><div class="l">Atividade de garimpo</div></div>
-  <div class="kpi"><div class="v" id="kPara">3.500</div><div class="vp">p/μL</div><div class="l">Parasitemia mediana D0</div></div>
-  <div class="kpi"><div class="v" id="kPrev">76,5%</div><div class="vp" id="kPrevn">1.070</div><div class="l">Com malária prévia</div></div>
-  <div class="kpi"><div class="v" id="kHb">13,9</div><div class="vp">g/dL</div><div class="l">Hemoglobina mediana</div></div>
-  <div class="kpi"><div class="v" id="kPlt">107</div><div class="vp">×10³/μL</div><div class="l">Plaquetas medianas</div></div>
+  <div class="kpi"><div class="v">1.399</div><div class="l">Participantes · RR</div></div>
+  <div class="kpi"><div class="v">72,0%</div><div class="vp">1.007 M / 392 F</div><div class="l">Sexo masculino</div></div>
+  <div class="kpi"><div class="v">34</div><div class="l">Mediana de idade (anos)</div></div>
+  <div class="kpi"><div class="v">70,2%</div><div class="vp">982 participantes</div><div class="l">Com garimpo</div></div>
+  <div class="kpi"><div class="v">3.500</div><div class="vp">p/μL</div><div class="l">Parasitemia mediana D0</div></div>
+  <div class="kpi"><div class="v">76,5%</div><div class="vp">1.070 participantes</div><div class="l">Com malária prévia</div></div>
+  <div class="kpi"><div class="v">13,9</div><div class="vp">g/dL</div><div class="l">Hemoglobina mediana</div></div>
+  <div class="kpi"><div class="v">107</div><div class="vp">×10³/μL</div><div class="l">Plaquetas medianas</div></div>
 </div>
 
-<!-- SOCIODEMOGRÁFICO -->
 <p class="section-title">👥 Perfil Sociodemográfico</p>
 <div class="g">
-  <div class="card"><h3>Sexo</h3><canvas id="cSex"></canvas></div>
-  <div class="card"><h3>Faixa etária</h3><canvas id="cAge"></canvas></div>
-  <div class="card"><h3>Raça/cor (IBGE)</h3><canvas id="cRaca"></canvas></div>
-  <div class="card"><h3>Escolaridade</h3><canvas id="cEsc"></canvas></div>
-  <div class="card"><h3>Atividade de garimpo (60 dias)</h3><canvas id="cGar"></canvas></div>
-  <div class="card">
-    <h3>Local provável de infecção</h3>
-    <canvas id="cLoc"></canvas>
-    <p class="note">Top 8 locais · Garimpos em RR e países limítrofes</p>
-  </div>
+  <div class="card"><h3>Sexo</h3><canvas id="cSex" height="240"></canvas></div>
+  <div class="card"><h3>Faixa etária</h3><canvas id="cAge" height="240"></canvas></div>
+  <div class="card"><h3>Raça/cor (IBGE)</h3><canvas id="cRaca" height="240"></canvas></div>
+  <div class="card"><h3>Escolaridade</h3><canvas id="cEsc" height="240"></canvas></div>
+  <div class="card"><h3>Atividade de garimpo (60 dias)</h3><canvas id="cGar" height="240"></canvas></div>
+  <div class="card"><h3>Local provável de infecção (top 8)</h3><canvas id="cLoc" height="240"></canvas></div>
 </div>
 
-<!-- DIAGNÓSTICO -->
 <p class="section-title">🔬 Diagnóstico D0</p>
 <div class="g">
-  <div class="card"><h3>Espécie (microscopia)</h3><canvas id="cEsp"></canvas><p class="note" id="nEsp"></p></div>
-  <div class="card"><h3>Parasitemia D0 — faixas (p/μL)</h3><canvas id="cPara"></canvas><p class="note" id="nPara"></p></div>
-  <div class="card"><h3>Estágio parasitário</h3><canvas id="cStg"></canvas></div>
-  <div class="card">
-    <h3>Malária prévia</h3>
-    <canvas id="cPrev"></canvas>
-    <p class="note">Sim=com história prévia de malária confirmada</p>
-  </div>
-  <div class="card wide">
-    <h3>Número de episódios prévios de malária (entre os com história)</h3>
-    <canvas id="cNprev" style="max-height:200px"></canvas>
-    <p class="note" id="nNprev"></p>
-  </div>
+  <div class="card"><h3>Espécie — microscopia</h3><canvas id="cEsp" height="240"></canvas><p class="note">N=1.395 · Pv=78,2% · Pf=17,4% · Pf+Pv=4,4%</p></div>
+  <div class="card"><h3>Parasitemia D0 — faixas (p/μL)</h3><canvas id="cPara" height="240"></canvas><p class="note">Mediana: 3.500 p/μL</p></div>
+  <div class="card"><h3>Estágio parasitário</h3><canvas id="cStg" height="240"></canvas></div>
+  <div class="card"><h3>Malária prévia</h3><canvas id="cPrev" height="240"></canvas><p class="note">1.070 (76,5%) com história de malária</p></div>
+  <div class="card wide"><h3>Nº de episódios prévios de malária</h3><canvas id="cNprev" height="200"></canvas><p class="note">N=1.260 com história e número registrado</p></div>
 </div>
 
-<!-- COMORBIDADES & CLÍNICO -->
-<p class="section-title">🩺 Dados Clínicos e Comorbidades</p>
+<p class="section-title">🩺 Dados Clínicos</p>
 <div class="g">
-  <div class="card">
-    <h3>HIV</h3>
-    <canvas id="cHiv"></canvas>
-    <p class="note" id="nHiv"></p>
-  </div>
+  <div class="card"><h3>HIV</h3><canvas id="cHiv" height="240"></canvas><p class="note">N=1.109 testados · 6 positivos (0,5%)</p></div>
   <div class="card wide">
-    <h3>Sinais vitais e medidas antropométricas — medianas</h3>
+    <h3>Sinais vitais — medianas</h3>
     <table>
-      <thead><tr><th>Variável</th><th class="num">Total</th><th class="num">Pf</th><th class="num">PfPv-BV</th><th>N total</th></tr></thead>
+      <thead><tr><th>Variável</th><th class="num">Mediana</th><th class="num">N</th><th>Observação</th></tr></thead>
       <tbody>
-        <tr><td>Temperatura (°C)</td><td class="num hi">36,3</td><td class="num">36,3</td><td class="num">36,3</td><td>1.391</td></tr>
-        <tr><td>Peso (kg)</td><td class="num">68,0</td><td class="num">68,0</td><td class="num">—</td><td>248 (só Pf)</td></tr>
-        <tr><td>Altura (cm)</td><td class="num">168,0</td><td class="num">167,0</td><td class="num">168,0</td><td>1.390</td></tr>
-        <tr><td>Saturação O₂ (%)</td><td class="num hi">98,0</td><td class="num">98,0</td><td class="num">98,0</td><td>1.391</td></tr>
+        <tr><td>Temperatura (°C)</td><td class="num">36,3</td><td class="num">1.391</td><td>Afebril no D0</td></tr>
+        <tr><td>Saturação O₂ (%)</td><td class="num hi">98,0</td><td class="num">1.391</td><td>Normal</td></tr>
+        <tr><td>Altura (cm)</td><td class="num">168,0</td><td class="num">1.390</td><td>—</td></tr>
+        <tr><td>Peso (kg)</td><td class="num">68,0</td><td class="num">248</td><td>Só estudo Pf</td></tr>
       </tbody>
     </table>
-    <p class="note">Peso não disponível para o estudo PfPv-BV neste banco</p>
   </div>
 </div>
 
-<!-- HEMOGRAMA -->
 <p class="section-title">🩸 Hemograma D0</p>
 <div class="g">
   <div class="card wide">
-    <h3>Parâmetros hematológicos — medianas (IQR)</h3>
+    <h3>Parâmetros hematológicos — N=1.018</h3>
     <table>
-      <thead><tr><th>Parâmetro</th><th class="num">Mediana total</th><th class="num">IQR</th><th class="num">Mediana Pf</th><th class="num">Mediana PfPv-BV</th><th class="num">N</th></tr></thead>
-      <tbody id="tHem"></tbody>
+      <thead><tr><th>Parâmetro</th><th class="num">Mediana</th><th class="num">IQR</th><th class="num">Pf (n=155)</th><th class="num">PfPv-BV (n=863)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Hemoglobina (g/dL)</b></td><td class="num">13,9</td><td class="num">12,6–15,0</td><td class="num">14,0</td><td class="num">13,9</td></tr>
+        <tr><td><b>Hematócrito (%)</b></td><td class="num">42,2</td><td class="num">38,6–45,3</td><td class="num">42,3</td><td class="num">42,2</td></tr>
+        <tr><td><b>Plaquetas (×10³/μL)</b></td><td class="num lo">107</td><td class="num">53–158</td><td class="num">126</td><td class="num">103</td></tr>
+        <tr><td><b>Leucócitos (/μL)</b></td><td class="num">4.600</td><td class="num">3.313–5.830</td><td class="num">3.910</td><td class="num">4.680</td></tr>
+      </tbody>
     </table>
-    <p class="note">N=1.018 com hemograma registrado (155 Pf + 863 PfPv-BV)</p>
   </div>
-  <div class="card"><h3>Hemoglobina (g/dL)</h3><canvas id="cHb"></canvas><p class="note">Corte anemia: &lt;13 g/dL (H) / &lt;12 g/dL (M)</p></div>
-  <div class="card"><h3>Plaquetas (×10³/μL)</h3><canvas id="cPlt"></canvas><p class="note">Trombocitopenia: &lt;150.000 · Grave: &lt;50.000</p></div>
+  <div class="card"><h3>Hemoglobina (g/dL)</h3><canvas id="cHb" height="240"></canvas></div>
+  <div class="card"><h3>Plaquetas (×10³/μL)</h3><canvas id="cPlt" height="240"></canvas></div>
 </div>
 
-<!-- CURVA RECRUTAMENTO -->
 <p class="section-title">📅 Recrutamento Mensal</p>
 <div class="g">
+  <div class="card wide"><h3>Participantes recrutados por mês — Estudo Pf vs PfPv-BV</h3><canvas id="cRec" height="260"></canvas><p class="note">Estudo Pf (n=248) + PfPv-BV (n=1.151) · Total=1.399 · jan/2023–dez/2024</p></div>
+</div>
+
+<p class="section-title">🔁 Recorrências</p>
+<div class="kpi-row">
+  <div class="kpi"><div class="v">9,6%</div><div class="vp">134 / 1.399</div><div class="l">Recorrência ≤42 dias · Combinado</div></div>
+  <div class="kpi"><div class="v">8,5%</div><div class="vp">21 / 248</div><div class="l">Estudo Pf (≤42d)</div></div>
+  <div class="kpi"><div class="v">9,8%</div><div class="vp">113 / 1.151</div><div class="l">PfPv-BV (≤42d)</div></div>
+  <div class="kpi"><div class="v">19,9%</div><div class="vp">229 / 1.151</div><div class="l">PfPv-BV (360 dias)</div></div>
+  <div class="kpi"><div class="v">22,6%</div><div class="vp">14 / 62</div><div class="l">Maior risco: D0 Pf+Pv mista</div></div>
+</div>
+<div class="g">
   <div class="card wide">
-    <h3>Participantes recrutados por mês — Pf vs PfPv-BV</h3>
-    <canvas id="cRec" style="max-height:280px"></canvas>
-    <p class="note">Período de recrutamento simultâneo: jan/2023 a dez/2024</p>
+    <h3>Tempo até 1ª recorrência ≤42 dias por estudo</h3>
+    <canvas id="cTrec" height="260"></canvas>
+    <p class="note">Janela de 42 dias comum aos dois estudos · Pf: mediana 23d (IQR 21–32) · PfPv-BV: mediana 26d (IQR 4–34)</p>
+  </div>
+  <div class="card">
+    <h3>Espécie na 1ª recorrência ≤42d (n=134)</h3>
+    <canvas id="cRecEsp" height="240"></canvas>
+    <p class="note">Pv=91 (67,9%) · Pf=41 (30,6%) · Pf+Pv=2 (1,5%)</p>
+  </div>
+  <div class="card">
+    <h3>Taxa de recorrência ≤42d por espécie D0</h3>
+    <canvas id="cRecD0" height="240"></canvas>
+    <p class="note">% com recorrência segundo espécie no D0 · Pf+Pv mista associada a maior risco</p>
+  </div>
+  <div class="card">
+    <h3>Garimpo × recorrência ≤42d</h3>
+    <canvas id="cGarRec" height="240"></canvas>
+    <p class="note">Com garimpo (n=982): 10,9% · Sem garimpo (n=403): 6,2%</p>
+  </div>
+  <div class="card wide">
+    <h3>Tempo até 1ª recorrência — PfPv-BV seguimento completo (n=229, até 360d)</h3>
+    <canvas id="cRecLong" height="240"></canvas>
+    <p class="note">Somente estudo PfPv-BV · Pico de recorrências entre 29–90 dias pós-D0 · Estudo Pf limitado a 42 dias de seguimento</p>
+  </div>
+  <div class="card wide">
+    <h3>Resumo — Recorrências combinadas ≤42 dias</h3>
+    <table>
+      <thead><tr><th>Estudo</th><th class="num">N</th><th class="num">Com recorrência</th><th class="num">%</th><th class="num">Espécie mais comum</th><th class="num">Mediana (dias)</th></tr></thead>
+      <tbody>
+        <tr><td>Estudo Pf</td><td class="num">248</td><td class="num">21</td><td class="num">8,5%</td><td class="num">P. vivax (95,2%)</td><td class="num">23 (IQR 21–32)</td></tr>
+        <tr><td>PfPv-BV</td><td class="num">1.151</td><td class="num">113</td><td class="num">9,8%</td><td class="num">P. vivax (62,8%)</td><td class="num">26 (IQR 4–34)</td></tr>
+        <tr><td><b>Combinado</b></td><td class="num"><b>1.399</b></td><td class="num"><b>134</b></td><td class="num"><b>9,6%</b></td><td class="num"><b>P. vivax (67,9%)</b></td><td class="num">—</td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
 <script>
-/* ── CONSTANTS ─────────────────────────────────────────── */
-const MU='#7b8bb2', TX='#e8eaf6', GR='#252a4a', FN={family:'Inter',size:12};
-Chart.defaults.color=MU; Chart.defaults.font=FN;
-const TICK={color:MU,font:FN}, GRID={color:GR};
-const COLS=['#7c6aff','#00c9a7','#ff6b35','#ff4d8d','#ffcc00','#c580ff','#60b4ff','#ff9a3c'];
-let CH={};
-function destroy(id){if(CH[id]){CH[id].destroy();delete CH[id];}}
+/* ─── Minimal chart engine ────────────────────────────── */
+const PAL = ['#4e79a7','#f28e2b','#59a14f','#76b7b2','#edc948','#b07aa1','#9c755f','#bab0ac'];
+const MU = '#7a4a5a', GRID = '#f0e0e5';
 
-/* ── DATA ──────────────────────────────────────────────── */
-const D = {
-  tot: {
-    n: 1399, n_pf: 248, n_bv: 1151,
-    sex: { M:1007, F:392 },
-    age_med: 34,
-    age_bins: ['<10','10–19','20–29','30–39','40–49','50–59','60–69','70+'],
-    age_n:   [0, 77, 490, 385, 285, 133, 23, 5],
-    raca: {'Parda':959,'Preta':230,'Branca':185,'Sem info':17,'Indígena':5},
-    esc: {'Fund. incompleto':159,'Médio completo':369,'Fund. completo':350,'Médio incompleto':174,'Superior incompleto':145,'Superior completo':69,'Sem escolaridade':28,'Sem info':6},
-    gar: { Sim:982, 'Não':403, Desconhecido:13 },
-    loc: {'Uraricoera':324,'Couto Magalhães':68,'Mucajaí':49,'Apiaú':29,'Guiana Inglesa':32,'Venezuela':29,'Uraricuera':19,'Outros':49},
-    esp: { Pf:242, Pv:1091, 'Pf+Pv':62 },
-    para_med: 3500, para_pf_med: 2000, para_bv_med: 4000,
-    para_bins: ['<100','100–999','1.000–9.999','10.000–99.999','≥100.000'],
-    para_n:   [81+49, 95+155, 211+698, 105+269, 29+24],
-    stg: { 'Anel':166, 'Trofozoíto':29, 'Esquizonte':954, 'NI':1 },
-    prev: { Sim:1070, 'Não':327 },
-    nprev_bins: ['1','2','3–5','6–10','11–20','>20'],
-    nprev_n:   [61,123,325,280,230,241],
-    hiv: { Positivo:6, Negativo:1103 },
-    hem: [
-      ['Hemoglobina (g/dL)',       13.9, '12,6–15,0', 14.0, 13.9, 1018],
-      ['Hematócrito (%)',          42.2, '38,6–45,3', 42.3, 42.2, 1018],
-      ['Plaquetas (×10³/μL)',      107,  '53–158',    126,  103,  1018],
-      ['Leucócitos (/μL)',         4600, '3.313–5.830',3910,4680, 1018],
-    ],
-    months: ['Jan/23','Fev/23','Mar/23','Abr/23','Mai/23','Jun/23','Jul/23','Ago/23','Set/23','Out/23','Nov/23','Dez/23','Jan/24','Fev/24','Mar/24','Abr/24','Mai/24','Jun/24','Jul/24','Ago/24','Set/24','Out/24','Nov/24','Dez/24'],
-    rec_pf:  [30,41,25,1,0,0,11,6,7,8,11,14,19,10,15,8,3,15,4,3,1,5,9,2],
-    rec_bv:  [71,164,131,101,110,83,78,60,58,42,42,19,50,38,43,25,4,4,6,12,1,1,1,7],
-    hb_bins: ['<10','10–11','11–12','12–13','13–14','14–15','15–16','>16'],
-    hb_n:    [8,28,72,174,236,250,162,88],
-    plt_bins:['<20','20–49','50–99','100–149','150–200','>200'],
-    plt_n:   [12,81,321,253,176,175],
-  },
-  pf: {
-    n:248, sex:{M:185,F:63}, age_med:38,
-    age_n:[0,8,72,60,61,39,6,1],
-    raca:{'Parda':159,'Preta':53,'Branca':32,'Sem info':4},
-    esc:{'Fund. incompleto':0,'Médio completo':0,'Fund. completo':0,'Médio incompleto':0,'Superior incompleto':0,'Superior completo':0,'Sem escolaridade':0,'Sem info':0},
-    gar:{Sim:221,'Não':22,Desconhecido:5},
-    loc:{'Uraricoera':55,'Couto Magalhães':18,'Venezuela':10,'Mucajaí':6,'Guiana Inglesa':4,'Uraricuera':13,'Apiaú':0,'Outros':30},
-    esp:{Pf:241,Pv:1,'Pf+Pv':3},
-    para_med:2000, para_bins:['<100','100–999','1.000–9.999','10.000–99.999','≥100.000'],
-    para_n:[81,95,211,105,29],
-    stg:{'Anel':166,'Trofozoíto':29,'Esquizonte':0,'NI':1},
-    prev:{Sim:23,'Não':223},
-    nprev_n:[13,9,52,41,38,69],
-    hiv:{Positivo:2,Negativo:137},
-    hem:[
-      ['Hemoglobina',14.0,'—',14.0,'—',155],
-      ['Hematócrito',42.3,'—',42.3,'—',155],
-      ['Plaquetas',126,'—',126,'—',155],
-      ['Leucócitos',3910,'—',3910,'—',155],
-    ],
-    months:['Jan/23','Fev/23','Mar/23','Abr/23','Mai/23','Jun/23','Jul/23','Ago/23','Set/23','Out/23','Nov/23','Dez/23','Jan/24','Fev/24','Mar/24','Abr/24','Mai/24','Jun/24','Jul/24','Ago/24','Set/24','Out/24','Nov/24','Dez/24'],
-    rec_pf:[30,41,25,1,0,0,11,6,7,8,11,14,19,10,15,8,3,15,4,3,1,5,9,2],
-    rec_bv:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    hb_bins:['<10','10–11','11–12','12–13','13–14','14–15','15–16','>16'],
-    hb_n:[2,6,17,32,42,36,15,5],
-    plt_bins:['<20','20–49','50–99','100–149','150–200','>200'],
-    plt_n:[2,12,48,38,30,25],
-  },
-  bv: {
-    n:1151, sex:{M:822,F:329}, age_med:33,
-    age_n:[0,69,418,325,224,94,17,4],
-    raca:{'Parda':800,'Preta':177,'Branca':153,'Sem info':13,'Indígena':5},
-    esc:{'Fund. incompleto':159,'Médio completo':369,'Fund. completo':350,'Médio incompleto':174,'Superior incompleto':145,'Superior completo':69,'Sem escolaridade':28,'Sem info':6},
-    gar:{Sim:761,'Não':381,Desconhecido:8},
-    loc:{'Uraricoera':282,'Couto Magalhães':50,'Mucajaí':43,'Apiaú':29,'Guiana Inglesa':28,'Venezuela':23,'Uraricuera':24,'Outros':19},
-    esp:{Pf:1,Pv:1090,'Pf+Pv':59},
-    para_med:4000, para_bins:['<100','100–999','1.000–9.999','10.000–99.999','≥100.000'],
-    para_n:[49,155,698,269,24],
-    stg:{'Anel':0,'Trofozoíto':0,'Esquizonte':954,'NI':0},
-    prev:{Sim:1047,'Não':104},
-    nprev_n:[48,114,273,239,192,172],
-    hiv:{Positivo:4,Negativo:966},
-    hem:[
-      ['Hemoglobina',13.9,'12,6–15,0',null,13.9,863],
-      ['Hematócrito',42.2,'38,6–45,5',null,42.2,863],
-      ['Plaquetas',103,'47–154',null,103,863],
-      ['Leucócitos',4680,'3.380–5.910',null,4680,863],
-    ],
-    months:['Jan/23','Fev/23','Mar/23','Abr/23','Mai/23','Jun/23','Jul/23','Ago/23','Set/23','Out/23','Nov/23','Dez/23','Jan/24','Fev/24','Mar/24','Abr/24','Mai/24','Jun/24','Jul/24','Ago/24','Set/24','Out/24','Nov/24','Dez/24'],
-    rec_pf:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    rec_bv:[71,164,131,101,110,83,78,60,58,42,42,19,50,38,43,25,4,4,6,12,1,1,1,7],
-    hb_bins:['<10','10–11','11–12','12–13','13–14','14–15','15–16','>16'],
-    hb_n:[6,22,55,142,194,214,147,83],
-    plt_bins:['<20','20–49','50–99','100–149','150–200','>200'],
-    plt_n:[10,69,273,215,146,150],
-  }
-};
+function fmt(n){ return n.toLocaleString('pt-BR'); }
+function pct(n,t){ return t>0 ? (n/t*100).toFixed(1)+'%' : '—'; }
 
-let curF = 'tot';
+/* BAR CHART */
+function bar(id, labels, values, colors, opts={}){
+  const cv = document.getElementById(id);
+  if(!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width  = cv.offsetWidth  * dpr;
+  cv.height = cv.offsetHeight * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = cv.offsetWidth, H = cv.offsetHeight;
 
-function pct(n,t){return t>0?Math.round(n/t*1000)/10:0;}
+  const pad = {top:10, right:10, bottom: opts.rotateX ? 80 : 48, left:54};
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top  - pad.bottom;
+  const n = values.length;
+  const max = Math.max(...values) || 1;
 
-function mk(id,type,labels,datasets,opts={}){
-  destroy(id);
-  if(!Array.isArray(datasets[0])) datasets=[datasets];
-  const dsets = datasets.map((d,i)=>({
-    data:d.data||d, label:d.label||'',
-    backgroundColor: d.bg || (type==='line'?COLS[i]+'22':Array.isArray(COLS)?COLS:COLS[i]),
-    borderColor: d.bc || COLS[i],
-    borderWidth: d.bw || (type==='line'?3:0),
-    borderRadius: d.rad!=null?d.rad:6,
-    borderSkipped: false,
-    pointRadius: type==='line'?5:undefined,
-    pointBackgroundColor: type==='line'?COLS[i]:undefined,
-    tension: type==='line'?.3:undefined,
-    fill: type==='line'?(d.fill!=null?d.fill:true):undefined,
-    hoverOffset: 10,
-  }));
-  CH[id]=new Chart(id,{type,
-    data:{labels, datasets:dsets},
-    options:{responsive:true,
-      plugins:{legend:opts.leg!=null?opts.leg:{display:type==='doughnut'},
-        tooltip:{callbacks:{label:ctx=>{
-          const v=ctx.raw,t=ctx.dataset.data.reduce((a,b)=>a+b,0);
-          return ` ${v.toLocaleString('pt-BR')} (${pct(v,t)}%)`;
-        }}}
-      },
-      scales:type==='doughnut'?undefined:{
-        x:{ticks:TICK,grid:GRID,stacked:opts.stacked||false,title:opts.xt?{display:true,text:opts.xt,color:MU}:undefined},
-        y:{ticks:TICK,grid:GRID,stacked:opts.stacked||false},
-      }
+  // grid lines
+  ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y = pad.top + plotH*(1-f);
+    ctx.beginPath(); ctx.moveTo(pad.left,y); ctx.lineTo(W-pad.right,y); ctx.stroke();
+    ctx.fillStyle = MU; ctx.font = '10px Inter';
+    ctx.textAlign = 'right';
+    ctx.fillText(fmt(Math.round(max*f)), pad.left-5, y+4);
+  });
+
+  // bars
+  const gap = plotW / n;
+  const bw  = gap * 0.6;
+  const total = values.reduce((a,b)=>a+b,0);
+
+  values.forEach((v,i)=>{
+    const x = pad.left + gap*i + (gap-bw)/2;
+    const h = (v/max) * plotH;
+    const y = pad.top + plotH - h;
+    ctx.fillStyle = Array.isArray(colors) ? PAL[i % PAL.length] : colors;
+    ctx.beginPath();
+    const r = Math.min(4, bw/2);
+    ctx.moveTo(x+r, y); ctx.lineTo(x+bw-r, y);
+    ctx.arcTo(x+bw, y, x+bw, y+r, r);
+    ctx.lineTo(x+bw, y+h); ctx.lineTo(x, y+h);
+    ctx.arcTo(x, y, x+r, y, r);
+    ctx.closePath(); ctx.fill();
+
+    // value label on top
+    if(v > 0){
+      ctx.fillStyle = '#1e0a12'; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center';
+      ctx.fillText(fmt(v), x+bw/2, y-4);
+    }
+
+    // x label
+    ctx.fillStyle = MU; ctx.font = '10px Inter'; ctx.textAlign = 'center';
+    if(opts.rotateX){
+      ctx.save(); ctx.translate(x+bw/2, H-pad.bottom+14);
+      ctx.rotate(-Math.PI/4); ctx.textAlign='right';
+      ctx.fillText(labels[i], 0, 0); ctx.restore();
+    } else {
+      const lbl = labels[i].length > 8 ? labels[i].slice(0,8)+'…' : labels[i];
+      ctx.fillText(lbl, x+bw/2, H-pad.bottom+14);
     }
   });
+
+  // y-axis label
+  if(opts.yt){
+    ctx.save(); ctx.translate(10, H/2); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='center';
+    ctx.fillText(opts.yt, 0, 0); ctx.restore();
+  }
 }
 
-function renderAll(key){
-  curF = key;
-  const d = D[key];
+/* STACKED BAR */
+function stackedBar(id, labels, datasets, opts={}){
+  const cv = document.getElementById(id);
+  if(!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width  = cv.offsetWidth  * dpr;
+  cv.height = cv.offsetHeight * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = cv.offsetWidth, H = cv.offsetHeight;
 
-  // KPIs
-  const n=d.n, mPct=pct(d.sex.M,n), gPct=pct(d.gar.Sim,n), prPct=pct(d.prev.Sim,n);
-  document.getElementById('kN').textContent    = n.toLocaleString('pt-BR');
-  document.getElementById('kM').textContent    = mPct+'%';
-  document.getElementById('kMn').textContent   = d.sex.M+' M / '+d.sex.F+' F';
-  document.getElementById('kAge').textContent  = d.age_med;
-  document.getElementById('kGar').textContent  = gPct+'%';
-  document.getElementById('kGarn').textContent = d.gar.Sim.toLocaleString('pt-BR');
-  document.getElementById('kPara').textContent = (d.para_med).toLocaleString('pt-BR');
-  document.getElementById('kPrev').textContent = prPct+'%';
-  document.getElementById('kPrevn').textContent= d.prev.Sim.toLocaleString('pt-BR');
+  const pad = {top:36, right:10, bottom:56, left:54};
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top  - pad.bottom;
+  const n = labels.length;
 
-  // Sexo
-  mk('cSex','doughnut',
-    [`Masculino (${d.sex.M})`,`Feminino (${d.sex.F})`],
-    [{data:[d.sex.M,d.sex.F],bg:['#7c6aff','#ff4d8d'],bc:'#151929',bw:2}],
-    {leg:{display:true,position:'right',labels:{color:TX,font:FN,padding:12}}});
+  // compute stacked max
+  const totals = labels.map((_,i)=>datasets.reduce((s,ds)=>s+(ds.data[i]||0),0));
+  const max = Math.max(...totals) || 1;
 
-  // Idade
-  mk('cAge','bar', d.age_bins,
-    [{data:d.age_n,bg:'#7c6affaa',bc:'#7c6aff',bw:2}],{xt:'Faixa etária'});
-
-  // Raça
-  const rk=Object.keys(d.raca).sort((a,b)=>d.raca[b]-d.raca[a]);
-  mk('cRaca','bar', rk, [{data:rk.map(k=>d.raca[k]),bg:COLS}]);
-
-  // Escolaridade
-  const ek=['Sem escolaridade','Fund. incompleto','Fund. completo','Médio incompleto','Médio completo','Superior incompleto','Superior completo'];
-  mk('cEsc','bar', ek, [{data:ek.map(k=>d.esc[k]||0),bg:'#00c9a7aa',bc:'#00c9a7',bw:2}]);
-
-  // Garimpo
-  mk('cGar','bar',
-    Object.keys(d.gar), [{data:Object.values(d.gar),bg:['#ff6b35','#7c6aff','#7b8bb2']}]);
-
-  // Local infecção
-  const lk=Object.keys(d.loc).sort((a,b)=>d.loc[b]-d.loc[a]);
-  mk('cLoc','bar', lk, [{data:lk.map(k=>d.loc[k]),bg:COLS}]);
-
-  // Espécie
-  const espN = d.esp.Pf + d.esp.Pv + (d.esp['Pf+Pv']||0);
-  mk('cEsp','doughnut',
-    [`Pf (${d.esp.Pf}|${pct(d.esp.Pf,espN)}%)`,
-     `Pv (${d.esp.Pv}|${pct(d.esp.Pv,espN)}%)`,
-     `Pf+Pv (${d.esp['Pf+Pv']}|${pct(d.esp['Pf+Pv'],espN)}%)`],
-    [{data:[d.esp.Pf,d.esp.Pv,d.esp['Pf+Pv']],bg:['#ff7070','#60b4ff','#c580ff'],bc:'#151929',bw:2}],
-    {leg:{display:true,position:'right',labels:{color:TX,font:FN,padding:10}}});
-  document.getElementById('nEsp').textContent=`N=${espN} com resultado de microscopia`;
-
-  // Parasitemia
-  mk('cPara','bar', d.para_bins, [{data:d.para_n,bg:'#00c9a7aa',bc:'#00c9a7',bw:2}],{xt:'p/μL'});
-  document.getElementById('nPara').textContent=`Mediana: ${d.para_med.toLocaleString('pt-BR')} p/μL`;
-
-  // Estágio
-  const sk=Object.keys(d.stg).filter(k=>d.stg[k]>0);
-  mk('cStg','doughnut', sk.map(k=>`${k} (${d.stg[k]})`),
-    [{data:sk.map(k=>d.stg[k]),bg:['#7c6aff','#ff6b35','#00c9a7','#7b8bb2'],bc:'#151929',bw:2}],
-    {leg:{display:true,position:'right',labels:{color:TX,font:FN,padding:10}}});
-
-  // Prévia
-  mk('cPrev','doughnut',
-    [`Sim (${d.prev.Sim}|${pct(d.prev.Sim,d.n)}%)`,`Não (${d.prev['Não']}|${pct(d.prev['Não'],d.n)}%)`],
-    [{data:[d.prev.Sim,d.prev['Não']],bg:['#ff6b35','#7c6aff'],bc:'#151929',bw:2}],
-    {leg:{display:true,position:'right',labels:{color:TX,font:FN,padding:10}}});
-
-  // N episódios prévios
-  const nprevBins = ['1','2','3–5','6–10','11–20','>20'];
-  mk('cNprev','bar', nprevBins, [{data:d.nprev_n,bg:'#ff6b35aa',bc:'#ff6b35',bw:2}],{xt:'Nº episódios prévios'});
-  const totPrev = d.nprev_n.reduce((a,b)=>a+b,0);
-  document.getElementById('nNprev').textContent=`N=${totPrev} com história de malária e número registrado · Mediana: 5–10 episódios`;
-
-  // HIV
-  const hivPos=d.hiv.Positivo, hivNeg=d.hiv.Negativo, hivTot=hivPos+hivNeg;
-  mk('cHiv','doughnut',
-    [`Positivo (${hivPos}|${pct(hivPos,hivTot)}%)`,`Negativo (${hivNeg}|${pct(hivNeg,hivTot)}%)`],
-    [{data:[hivPos,hivNeg],bg:['#ff4d8d','#00c9a7'],bc:'#151929',bw:2}],
-    {leg:{display:true,position:'right',labels:{color:TX,font:FN,padding:10}}});
-  document.getElementById('nHiv').textContent=`N=${hivTot} testados · ${hivPos} HIV positivos (${pct(hivPos,hivTot)}%)`;
-
-  // Hemograma table
-  const tbody=document.getElementById('tHem');
-  tbody.innerHTML='';
-  d.hem.forEach(([lbl,med,iqr,mpf,mbv,n])=>{
-    const pfCell = mpf!=null ? mpf.toLocaleString('pt-BR') : '—';
-    const bvCell = mbv!=null ? mbv.toLocaleString('pt-BR') : '—';
-    tbody.innerHTML+=`<tr><td><b>${lbl}</b></td><td class="num hi">${med.toLocaleString('pt-BR')}</td><td class="num">${iqr}</td><td class="num">${pfCell}</td><td class="num">${bvCell}</td><td class="num">${n.toLocaleString('pt-BR')}</td></tr>`;
+  // grid
+  ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y = pad.top + plotH*(1-f);
+    ctx.beginPath(); ctx.moveTo(pad.left,y); ctx.lineTo(W-pad.right,y); ctx.stroke();
+    ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='right';
+    ctx.fillText(fmt(Math.round(max*f)), pad.left-5, y+4);
   });
 
-  // Hb distribuição
-  mk('cHb','bar', d.hb_bins, [{data:d.hb_n,bg:'#ff4d8daa',bc:'#ff4d8d',bw:2}],{xt:'Hemoglobina (g/dL)'});
+  const gap = plotW/n, bw = gap*0.6;
+  labels.forEach((lbl,i)=>{
+    let yBase = pad.top + plotH;
+    datasets.forEach((ds,di)=>{
+      const v = ds.data[i]||0;
+      const h = (v/max)*plotH;
+      const x = pad.left + gap*i + (gap-bw)/2;
+      ctx.fillStyle = ds.color;
+      const r = Math.min(3, bw/2);
+      ctx.beginPath();
+      if(di===datasets.length-1){
+        ctx.moveTo(x+r, yBase-h); ctx.lineTo(x+bw-r, yBase-h);
+        ctx.arcTo(x+bw, yBase-h, x+bw, yBase-h+r, r);
+        ctx.lineTo(x+bw, yBase); ctx.lineTo(x, yBase);
+        ctx.arcTo(x, yBase-h, x+r, yBase-h, r);
+      } else {
+        ctx.rect(x, yBase-h, bw, h);
+      }
+      ctx.closePath(); ctx.fill();
+      yBase -= h;
+    });
+    // x label
+    ctx.fillStyle=MU; ctx.font='9px Inter'; ctx.textAlign='center';
+    ctx.save(); ctx.translate(pad.left+gap*i+(gap-bw)/2+bw/2, H-pad.bottom+14);
+    ctx.rotate(-Math.PI/4); ctx.textAlign='right';
+    ctx.fillText(lbl,0,0); ctx.restore();
+  });
 
-  // Plaquetas distribuição
-  mk('cPlt','bar', d.plt_bins, [{data:d.plt_n,bg:'#c580ffaa',bc:'#c580ff',bw:2}],{xt:'Plaquetas (×10³/μL)'});
-
-  // Recrutamento mensal
-  destroy('cRec');
-  CH['cRec']=new Chart('cRec',{type:'bar',data:{
-    labels:d.months,
-    datasets:[
-      {label:'Pf',data:d.rec_pf,backgroundColor:'#ff4d8d99',borderColor:'#ff4d8d',borderWidth:2,borderRadius:4,borderSkipped:false},
-      {label:'PfPv-BV',data:d.rec_bv,backgroundColor:'#7c6aff99',borderColor:'#7c6aff',borderWidth:2,borderRadius:4,borderSkipped:false},
-    ]
-  },options:{responsive:true,
-    plugins:{legend:{position:'top',labels:{color:TX,font:FN,padding:14}}},
-    scales:{x:{ticks:{...TICK,maxRotation:45},grid:GRID,stacked:true},y:{ticks:TICK,grid:GRID,stacked:true,title:{display:true,text:'N participantes',color:MU}}}}});
+  // legend
+  datasets.forEach((ds,i)=>{
+    const lx = pad.left + i*(plotW/datasets.length);
+    ctx.fillStyle = ds.color;
+    ctx.fillRect(lx, 8, 12, 12);
+    ctx.fillStyle = '#1e0a12'; ctx.font = '11px Inter'; ctx.textAlign='left';
+    ctx.fillText(ds.label, lx+16, 19);
+  });
 }
 
-function setF(key,btn){
-  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderAll(key);
+/* DONUT */
+function donut(id, labels, values, colors){
+  const cv = document.getElementById(id);
+  if(!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width  = cv.offsetWidth  * dpr;
+  cv.height = cv.offsetHeight * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = cv.offsetWidth, H = cv.offsetHeight;
+
+  const total = values.reduce((a,b)=>a+b,0);
+  const cx = W*0.38, cy = H/2;
+  const r  = Math.min(cx, H/2) * 0.82;
+  const ri = r * 0.52;
+  let angle = -Math.PI/2;
+
+  values.forEach((v,i)=>{
+    const sweep = (v/total)*2*Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,angle,angle+sweep); ctx.closePath();
+    ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,ri,0,2*Math.PI);
+    ctx.fillStyle='#fff'; ctx.fill();
+    angle += sweep;
+  });
+
+  // legend
+  const legX = W*0.76, legStartY = H/2 - (labels.length*20)/2;
+  labels.forEach((lbl,i)=>{
+    const ly = legStartY + i*22;
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath(); ctx.roundRect(legX-18, ly-8, 13, 13, 3); ctx.fill();
+    ctx.fillStyle = '#1e0a12'; ctx.font = '10px Inter'; ctx.textAlign = 'left';
+    const short = lbl.length > 22 ? lbl.slice(0,21)+'…' : lbl;
+    ctx.fillText(short, legX-2, ly+3);
+    ctx.fillStyle = MU; ctx.font = '9px Inter';
+    ctx.fillText(pct(values[i],total), legX-2, ly+14);
+  });
 }
 
-// Init
-renderAll('tot');
+/* ─── Render all charts after layout is computed ──── */
+window.addEventListener('load', function(){
+
+  donut('cSex', ['Masculino','Feminino'], [1007,392], ['#4e79a7','#76b7b2']);
+
+  bar('cAge',
+    ['<10','10–19','20–29','30–39','40–49','50–59','60–69','70+'],
+    [0,77,490,385,285,133,23,5], '#4e79a7');
+
+  bar('cRaca',
+    ['Parda','Preta','Branca','Sem info','Indígena'],
+    [959,230,185,17,5], true);
+
+  bar('cEsc',
+    ['Sem esc.','Fund.inc.','Fund.comp.','Méd.inc.','Méd.comp.','Sup.inc.','Sup.comp.'],
+    [28,159,350,174,369,145,69], '#76b7b2');
+
+  donut('cGar',
+    ['Com garimpo','Sem garimpo','Desconhecido'],
+    [982,403,13], ['#f28e2b','#4e79a7','#bab0ac']);
+
+  bar('cLoc',
+    ['Uraricoera','C.Magalhães','Mucajaí','G.Inglesa','Venezuela','Apiaú','Uraricuera','Outros'],
+    [324,68,49,32,29,29,19,49], true, {rotateX:true});
+
+  donut('cEsp',
+    ['P. vivax','P. falciparum','Pf+Pv mista'],
+    [1091,242,62], ['#4e79a7','#f28e2b','#59a14f']);
+
+  bar('cPara',
+    ['<100','100–999','1.000–9.999','10k–99k','≥100.000'],
+    [130,250,909,374,53], '#4e79a7');
+
+  donut('cStg',
+    ['Esquizonte','Anel','Trofozoíto','NI'],
+    [954,166,29,1], ['#4e79a7','#76b7b2','#f28e2b','#bab0ac']);
+
+  donut('cPrev',
+    ['Com malária prévia','Sem malária prévia'],
+    [1070,327], ['#f28e2b','#4e79a7']);
+
+  bar('cNprev',
+    ['1','2','3–5','6–10','11–20','>20'],
+    [61,123,325,280,230,241], '#f28e2b');
+
+  donut('cHiv',
+    ['HIV negativo','HIV positivo'],
+    [1103,6], ['#59a14f','#9c755f']);
+
+  bar('cHb',
+    ['<10','10–11','11–12','12–13','13–14','14–15','15–16','>16'],
+    [8,28,72,174,236,250,162,88], '#59a14f');
+
+  bar('cPlt',
+    ['<20','20–49','50–99','100–149','150–200','>200'],
+    [12,81,321,253,176,175], '#b07aa1');
+
+  stackedBar('cRec',
+    ['Jan/23','Fev/23','Mar/23','Abr/23','Mai/23','Jun/23','Jul/23','Ago/23',
+     'Set/23','Out/23','Nov/23','Dez/23','Jan/24','Fev/24','Mar/24','Abr/24',
+     'Mai/24','Jun/24','Jul/24','Ago/24','Set/24','Out/24','Nov/24','Dez/24'],
+    [
+      {label:'Estudo PfPv-BV (n=1.151)', color:'#4e79a7',
+       data:[71,164,131,101,110,83,78,60,58,42,42,19,50,38,43,25,4,4,6,12,1,1,1,7]},
+      {label:'Estudo Pf (n=248)', color:'#f28e2b',
+       data:[30,41,25,1,0,0,11,6,7,8,11,14,19,10,15,8,3,15,4,3,1,5,9,2]},
+    ]);
+
+  /* ── RECORRÊNCIAS ── */
+  stackedBar('cTrec',
+    ['≤7d','8–14d','15–21d','22–28d','29–35d','36–42d'],
+    [
+      {label:'Estudo Pf (n=21)',    color:'#f28e2b', data:[0, 1, 6, 6, 7, 1]},
+      {label:'PfPv-BV (n=113)',     color:'#4e79a7', data:[40,6, 3,16,26,22]},
+    ]);
+
+  donut('cRecEsp',
+    ['P. vivax','P. falciparum','Pf+Pv mista'],
+    [91, 41, 2],
+    ['#4e79a7','#f28e2b','#59a14f']);
+
+  // Percentage bar — D0 species × recurrence rate
+  (function(){
+    const cv = document.getElementById('cRecD0');
+    if(!cv) return;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width  = cv.offsetWidth * dpr;
+    cv.height = cv.offsetHeight * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = cv.offsetWidth, H = cv.offsetHeight;
+    const labels = ['Pf (9,1%)', 'Pf+Pv (22,6%)', 'Pv (9,0%)'];
+    const values = [9.1, 22.6, 9.0];
+    const colors = ['#f28e2b','#59a14f','#4e79a7'];
+    const pad = {top:10,right:10,bottom:48,left:54};
+    const plotW = W-pad.left-pad.right, plotH = H-pad.top-pad.bottom;
+    const max = 30;
+    ctx.strokeStyle=GRID; ctx.lineWidth=1;
+    [0,.25,.5,.75,1].forEach(f=>{
+      const y = pad.top+plotH*(1-f);
+      ctx.beginPath(); ctx.moveTo(pad.left,y); ctx.lineTo(W-pad.right,y); ctx.stroke();
+      ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='right';
+      ctx.fillText((max*f).toFixed(0)+'%', pad.left-5, y+4);
+    });
+    const gap=plotW/3, bw=gap*0.55;
+    values.forEach((v,i)=>{
+      const x=pad.left+gap*i+(gap-bw)/2;
+      const h=(v/max)*plotH, y=pad.top+plotH-h;
+      ctx.fillStyle=colors[i];
+      const r=Math.min(4,bw/2);
+      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+bw-r,y);
+      ctx.arcTo(x+bw,y,x+bw,y+r,r); ctx.lineTo(x+bw,y+h); ctx.lineTo(x,y+h);
+      ctx.arcTo(x,y,x+r,y,r); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#1e0a12'; ctx.font='bold 11px Inter'; ctx.textAlign='center';
+      ctx.fillText(v.toFixed(1).replace('.',',')+'%', x+bw/2, y-5);
+      ctx.fillStyle=MU; ctx.font='10px Inter';
+      ctx.fillText(labels[i], x+bw/2, H-pad.bottom+14);
+    });
+    ctx.save(); ctx.translate(10,H/2); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='center';
+    ctx.fillText('Taxa recorrência (%)',0,0); ctx.restore();
+  })();
+
+  // Garimpo × recorrência
+  (function(){
+    const cv = document.getElementById('cGarRec');
+    if(!cv) return;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width  = cv.offsetWidth * dpr;
+    cv.height = cv.offsetHeight * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = cv.offsetWidth, H = cv.offsetHeight;
+    const labels = ['Com garimpo','Sem garimpo'];
+    const values = [10.9, 6.2];
+    const colors = ['#f28e2b','#4e79a7'];
+    const pad = {top:10,right:10,bottom:48,left:54};
+    const plotW = W-pad.left-pad.right, plotH = H-pad.top-pad.bottom;
+    const max = 16;
+    ctx.strokeStyle=GRID; ctx.lineWidth=1;
+    [0,.25,.5,.75,1].forEach(f=>{
+      const y = pad.top+plotH*(1-f);
+      ctx.beginPath(); ctx.moveTo(pad.left,y); ctx.lineTo(W-pad.right,y); ctx.stroke();
+      ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='right';
+      ctx.fillText((max*f).toFixed(0)+'%', pad.left-5, y+4);
+    });
+    const gap=plotW/2, bw=gap*0.5;
+    values.forEach((v,i)=>{
+      const x=pad.left+gap*i+(gap-bw)/2;
+      const h=(v/max)*plotH, y=pad.top+plotH-h;
+      ctx.fillStyle=colors[i];
+      const r=Math.min(4,bw/2);
+      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+bw-r,y);
+      ctx.arcTo(x+bw,y,x+bw,y+r,r); ctx.lineTo(x+bw,y+h); ctx.lineTo(x,y+h);
+      ctx.arcTo(x,y,x+r,y,r); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#1e0a12'; ctx.font='bold 12px Inter'; ctx.textAlign='center';
+      ctx.fillText(v.toFixed(1).replace('.',',')+'%', x+bw/2, y-6);
+      ctx.fillStyle=MU; ctx.font='10px Inter';
+      ctx.fillText(labels[i], x+bw/2, H-pad.bottom+14);
+    });
+    ctx.save(); ctx.translate(10,H/2); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle=MU; ctx.font='10px Inter'; ctx.textAlign='center';
+    ctx.fillText('Taxa recorrência (%)',0,0); ctx.restore();
+  })();
+
+  bar('cRecLong',
+    ['≤7d','8–14d','15–28d','29–42d','43–60d','61–90d','91–120d','121–180d','181–270d','271–360d'],
+    [40,6,19,48,43,44,9,7,7,4],
+    '#4e79a7', {yt:'Participantes'});
+});
 </script>
 </body>
 </html>
